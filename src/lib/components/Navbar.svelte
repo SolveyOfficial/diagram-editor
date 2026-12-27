@@ -15,13 +15,18 @@
 <nav class="z-50 flex p-4 sm:p-6">
   <div class="flex flex-1 items-center gap-2">
     <MainMenu />
-    <SolveyIcon class="size-6" />
-    <a href={resolve('/', {})} class="font-heading whitespace-nowrap text-accent">
-      {#if !mobileToggle}
-        Solvey
-      {/if}
-      Diagram Editor
+    <a
+      href="https://solvey.in/"
+      aria-label="Solvey, start page"
+      class="flex items-center gap-2 font-heading text-lg font-bold tracking-tight text-foreground">
+      <SolveyIcon class="size-7" />
+      solvey.
     </a>
+    {#if !mobileToggle}
+      <a href={resolve('/', {})} class="ml-2 font-heading whitespace-nowrap text-accent">
+        Diagram Editor
+      </a>
+    {/if}
   </div>
   <div
     id="menu"
