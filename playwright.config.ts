@@ -16,6 +16,17 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     browserName: 'chromium',
     permissions: ['clipboard-read', 'clipboard-write'],
+    // The editor opens dark, like solvey.in. The tests that switch between light and dark run as
+    // somebody who has chosen to follow the device (themes.spec.ts checks the first visit).
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          localStorage: [{ name: 'mode-watcher-mode', value: 'system' }],
+          origin: 'http://localhost:3000'
+        }
+      ]
+    },
     trace: 'retain-on-failure',
     viewport: { width: 1920, height: 1080 }
   },

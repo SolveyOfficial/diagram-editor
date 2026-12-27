@@ -12,6 +12,16 @@
     <link rel="mask-icon" href="%sveltekit.assets%/favicon.svg" color="#000000" />
     <meta name="theme-color" content="#000000" />
     <link rel="manifest" href="%sveltekit.assets%/manifest.json" />
+    <script>
+      // The first visit opens dark, like solvey.in. Whoever chooses light keeps light.
+      // It stands here because mode-watcher stores "system" before it reads a default.
+      try {
+        localStorage.getItem('mode-watcher-mode') ??
+          localStorage.setItem('mode-watcher-mode', 'dark');
+      } catch {
+        // no storage: the device decides
+      }
+    </script>
     %sveltekit.head%
   </head>
   <body>
