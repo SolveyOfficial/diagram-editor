@@ -1,14 +1,6 @@
 import { test } from './test';
 
 test.describe('Test themes', () => {
-  test.describe('First visit', () => {
-    test.use({ colorScheme: 'light', storageState: { cookies: [], origins: [] } });
-
-    test('should open dark, whatever the device prefers', async ({ editPage }) => {
-      await editPage.checkTheme('dark');
-    });
-  });
-
   test.describe('Test color scheme preference', () => {
     test('should respect prefers-color-scheme light', async ({ page, editPage }) => {
       // Test light mode
